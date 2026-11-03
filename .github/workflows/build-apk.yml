@@ -61,7 +61,7 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon
+          ./gradlew assembleRelease bundleRelease --no-daemon
 
       - name: Verify APK signature
         shell: bash
@@ -92,5 +92,13 @@ jobs:
         with:
           name: Extra-Time-Android-APK
           path: android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload AAB for Google Play
+        uses: actions/upload-artifact@v4
+        with:
+          name: Extra-Time-Google-Play-AAB
+          path: android/app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: error
           retention-days: 14
